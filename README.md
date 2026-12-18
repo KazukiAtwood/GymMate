@@ -107,6 +107,22 @@ Ouvrir le projet dans Expo Go, ou appuyer sur `w` pour le navigateur. Le rappel,
 
 Les captures d'écran et les captures Firestore se déposent dans `docs/captures/` après la recette. Elles ne sont pas encore dans le dépôt.
 
-## Structure
+## Structure du code
 
-Les écrans sont dans `src/app`. Les accès Firebase sont dans `src/services`. Les types et les validations sont dans `src/types` et `src/utils`.
+Le code de l'application est dans `src`. Expo Router prend les écrans dans `src/app` : un fichier ou un dossier correspond à une adresse.
+
+| Dossier | Rôle |
+| --- | --- |
+| `src/app` | Écrans. `auth` pour le compte, `tabs` pour les onglets, puis la salle, le profil, la demande, la fiche d'un membre et le chat. |
+| `src/components` | Morceaux d'écran réutilisés : cartes, champ de saisie, bulle de message, photo, bouton clair/sombre. |
+| `src/contexts` | Qui est connecté, et si le thème est clair ou sombre. |
+| `src/hooks` | Lecture du thème, et blocage d'un second appui pendant un envoi. |
+| `src/services` | Appels Firebase : compte, profil, salles, demandes, relations, séances, messages. Photo, rappel et calendrier restent sur le téléphone. |
+| `src/types` | Forme des documents : profil, salle, demande, relation, séance, message. |
+| `src/utils` | Contrôles avant envoi, identifiant commun à deux comptes, distance, textes d'erreur. |
+| `src/constants` | Couleurs, choix du profil, coordonnées des salles. |
+| `scripts` | Recette lancée sur l'émulateur Firebase. `scripts/stubs` remplace React Native pour que Node puisse importer les services. |
+| `assets` | Icône et images. |
+| `docs` | Suivi, modèle de données, tests et limites. |
+
+Les droits d'accès ne sont pas dans `src`. Ils sont dans `firestore.rules`, à la racine.
